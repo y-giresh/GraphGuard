@@ -1,0 +1,12 @@
+﻿data/raw/*
+data/processed/*
+outputs/checkpoints/*
+logs/*
+__pycache__/
+.venv/
+*.pt
+*.pkl
+.ipynb_checkpoints/
+.vscode/
+
+!.gitkeep
