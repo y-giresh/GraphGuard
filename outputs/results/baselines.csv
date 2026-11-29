@@ -1,0 +1,5 @@
+model,features,precision,recall,f1,pr_auc,roc_auc
+logreg,all165,0.1827,0.8753,0.3023,0.2875,0.8813
+xgboost,all165,0.8668,0.7331,0.7944,0.7999,0.9257
+logreg,local93,0.1404,0.8587,0.2414,0.2518,0.865
+xgboost,local93,0.7563,0.7221,0.7388,0.7855,0.9225
