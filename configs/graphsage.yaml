@@ -1,0 +1,12 @@
+model: graphsage
+features: local93
+hidden: 128
+num_layers: 2
+dropout: 0.3
+lr: 0.005
+weight_decay: 0.0005
+epochs: 200
+patience: 30
+class_weight: balanced
+undirected: true
+seed: 42
