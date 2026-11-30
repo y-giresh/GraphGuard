@@ -94,6 +94,7 @@ def train_gnn(cfg):
 
     model.load_state_dict(best_state)
     probs = _probs(model, x, edge_index)
+    np.save(RESULTS / f"{name}_probs.npy", probs)  # predictions for all nodes
     vm, tm = val_mask.numpy(), test_mask.numpy()
 
     thr = _best_threshold(y_np[vm], probs[vm])  # chosen on validation only
