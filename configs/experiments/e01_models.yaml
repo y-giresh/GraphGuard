@@ -1,0 +1,5 @@
+base: configs/graphsage.yaml
+grid:
+  model: [graphsage, gcn, gat]
+  features: [local93, all165]
+seeds: [42, 1, 2]

@@ -1,0 +1,72 @@
+{
+  "name": "e01_models__modelgat_featuresall165__s42",
+  "group": "e01_models__modelgat_featuresall165",
+  "model": "gat",
+  "features": "all165",
+  "seed": 42,
+  "epochs_run": 200,
+  "val_pr_auc": 0.9309,
+  "threshold": 0.49999999999999994,
+  "test_at_0.5": {
+    "precision": 0.6977,
+    "recall": 0.4155,
+    "f1": 0.5208,
+    "pr_auc": 0.5482,
+    "roc_auc": 0.857
+  },
+  "test_at_val_thr": {
+    "precision": 0.6977,
+    "recall": 0.4155,
+    "f1": 0.5208,
+    "pr_auc": 0.5482,
+    "roc_auc": 0.857
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.7177,
+      "recall": 0.4923,
+      "f1": 0.584,
+      "pr_auc": 0.6483,
+      "roc_auc": 0.8933
+    },
+    "post43": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.0349,
+      "roc_auc": 0.6329
+    }
+  },
+  "regimes_val_thr": {
+    "pre43": {
+      "precision": 0.7177,
+      "recall": 0.4923,
+      "f1": 0.584,
+      "pr_auc": 0.6483,
+      "roc_auc": 0.8933
+    },
+    "post43": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.0349,
+      "roc_auc": 0.6329
+    }
+  },
+  "config": {
+    "model": "gat",
+    "features": "all165",
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 200,
+    "patience": 30,
+    "class_weight": "balanced",
+    "undirected": true,
+    "seed": 42,
+    "name": "e01_models__modelgat_featuresall165__s42",
+    "group": "e01_models__modelgat_featuresall165"
+  }
+}

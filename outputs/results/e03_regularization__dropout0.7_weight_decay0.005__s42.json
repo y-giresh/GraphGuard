@@ -1,0 +1,72 @@
+{
+  "name": "e03_regularization__dropout0.7_weight_decay0.005__s42",
+  "group": "e03_regularization__dropout0.7_weight_decay0.005",
+  "model": "graphsage",
+  "features": "local93",
+  "seed": 42,
+  "epochs_run": 107,
+  "val_pr_auc": 0.9153,
+  "threshold": 0.7999999999999999,
+  "test_at_0.5": {
+    "precision": 0.2505,
+    "recall": 0.7608,
+    "f1": 0.3769,
+    "pr_auc": 0.5718,
+    "roc_auc": 0.8766
+  },
+  "test_at_val_thr": {
+    "precision": 0.4726,
+    "recall": 0.6528,
+    "f1": 0.5483,
+    "pr_auc": 0.5718,
+    "roc_auc": 0.8766
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.3618,
+      "recall": 0.8709,
+      "f1": 0.5112,
+      "pr_auc": 0.7479,
+      "roc_auc": 0.9382
+    },
+    "post43": {
+      "precision": 0.0257,
+      "recall": 0.1657,
+      "f1": 0.0445,
+      "pr_auc": 0.0268,
+      "roc_auc": 0.5414
+    }
+  },
+  "regimes_val_thr": {
+    "pre43": {
+      "precision": 0.6354,
+      "recall": 0.7702,
+      "f1": 0.6963,
+      "pr_auc": 0.7479,
+      "roc_auc": 0.9382
+    },
+    "post43": {
+      "precision": 0.0077,
+      "recall": 0.0178,
+      "f1": 0.0108,
+      "pr_auc": 0.0268,
+      "roc_auc": 0.5414
+    }
+  },
+  "config": {
+    "model": "graphsage",
+    "features": "local93",
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.7,
+    "lr": 0.005,
+    "weight_decay": 0.005,
+    "epochs": 200,
+    "patience": 30,
+    "class_weight": "balanced",
+    "undirected": true,
+    "seed": 42,
+    "name": "e03_regularization__dropout0.7_weight_decay0.005__s42",
+    "group": "e03_regularization__dropout0.7_weight_decay0.005"
+  }
+}

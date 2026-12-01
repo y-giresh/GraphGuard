@@ -1,0 +1,73 @@
+{
+  "name": "e02_loss__lossfocal__s1",
+  "group": "e02_loss__lossfocal",
+  "model": "graphsage",
+  "features": "local93",
+  "seed": 1,
+  "epochs_run": 128,
+  "val_pr_auc": 0.9424,
+  "threshold": 0.39999999999999997,
+  "test_at_0.5": {
+    "precision": 0.7277,
+    "recall": 0.5503,
+    "f1": 0.6267,
+    "pr_auc": 0.6578,
+    "roc_auc": 0.8782
+  },
+  "test_at_val_thr": {
+    "precision": 0.4881,
+    "recall": 0.6602,
+    "f1": 0.5612,
+    "pr_auc": 0.6578,
+    "roc_auc": 0.8782
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.8227,
+      "recall": 0.6499,
+      "f1": 0.7262,
+      "pr_auc": 0.7954,
+      "roc_auc": 0.934
+    },
+    "post43": {
+      "precision": 0.0206,
+      "recall": 0.0118,
+      "f1": 0.015,
+      "pr_auc": 0.0297,
+      "roc_auc": 0.568
+    }
+  },
+  "regimes_val_thr": {
+    "pre43": {
+      "precision": 0.6022,
+      "recall": 0.7801,
+      "f1": 0.6797,
+      "pr_auc": 0.7954,
+      "roc_auc": 0.934
+    },
+    "post43": {
+      "precision": 0.0071,
+      "recall": 0.0118,
+      "f1": 0.0089,
+      "pr_auc": 0.0297,
+      "roc_auc": 0.568
+    }
+  },
+  "config": {
+    "model": "graphsage",
+    "features": "local93",
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 200,
+    "patience": 30,
+    "class_weight": "balanced",
+    "undirected": true,
+    "seed": 1,
+    "loss": "focal",
+    "name": "e02_loss__lossfocal__s1",
+    "group": "e02_loss__lossfocal"
+  }
+}

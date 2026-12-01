@@ -1,0 +1,5 @@
+base: configs/graphsage.yaml
+grid:
+  dropout: [0.3, 0.5, 0.7]
+  weight_decay: [0.0005, 0.005]
+seeds: [42, 1, 2]

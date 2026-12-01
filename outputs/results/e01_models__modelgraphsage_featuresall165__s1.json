@@ -1,0 +1,72 @@
+{
+  "name": "e01_models__modelgraphsage_featuresall165__s1",
+  "group": "e01_models__modelgraphsage_featuresall165",
+  "model": "graphsage",
+  "features": "all165",
+  "seed": 1,
+  "epochs_run": 133,
+  "val_pr_auc": 0.9373,
+  "threshold": 0.7999999999999999,
+  "test_at_0.5": {
+    "precision": 0.4879,
+    "recall": 0.65,
+    "f1": 0.5574,
+    "pr_auc": 0.5955,
+    "roc_auc": 0.8812
+  },
+  "test_at_val_thr": {
+    "precision": 0.5811,
+    "recall": 0.6122,
+    "f1": 0.5962,
+    "pr_auc": 0.5955,
+    "roc_auc": 0.8812
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.5662,
+      "recall": 0.767,
+      "f1": 0.6515,
+      "pr_auc": 0.7079,
+      "roc_auc": 0.9278
+    },
+    "post43": {
+      "precision": 0.0146,
+      "recall": 0.0178,
+      "f1": 0.016,
+      "pr_auc": 0.0344,
+      "roc_auc": 0.608
+    }
+  },
+  "regimes_val_thr": {
+    "pre43": {
+      "precision": 0.6445,
+      "recall": 0.7221,
+      "f1": 0.6811,
+      "pr_auc": 0.7079,
+      "roc_auc": 0.9278
+    },
+    "post43": {
+      "precision": 0.0256,
+      "recall": 0.0178,
+      "f1": 0.021,
+      "pr_auc": 0.0344,
+      "roc_auc": 0.608
+    }
+  },
+  "config": {
+    "model": "graphsage",
+    "features": "all165",
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 200,
+    "patience": 30,
+    "class_weight": "balanced",
+    "undirected": true,
+    "seed": 1,
+    "name": "e01_models__modelgraphsage_featuresall165__s1",
+    "group": "e01_models__modelgraphsage_featuresall165"
+  }
+}
