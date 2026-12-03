@@ -1,5 +1,9 @@
-"""Rolling retraining with XGBoost (local93): can recent data fix the post-43 collapse?"""
+"""Rolling retraining with XGBoost (local93): can recent data fix the post-43 collapse?
+
+Usage: python -m scripts.run_rolling [LABEL_DELAY]
+"""
 import json
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -12,8 +16,7 @@ from src.utils.metrics import evaluate_binary
 from src.utils.seed import set_seed
 
 SEEDS = [42, 1, 2]
-import sys
-DELAY = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+DELAY = int(sys.argv[1]) if len(sys.argv) > 1 else 1  # labels from step t-DELAY and earlier are known
 WINDOWS = {"static": None, "w5": 5, "w10": 10}
 STEPS = range(35, 50)
 
@@ -42,13 +45,19 @@ def run(data, key, width, seed):
     return probs, per_step
 
 
+def _result_file(key, seed):
+    f = RESULTS / f"rolling_d{DELAY}__{key}__s{seed}.json"
+    if not f.exists() and DELAY == 1:  # original delay-1 runs used the old naming
+        f = RESULTS / f"rolling__{key}__s{seed}.json"
+    return f
+
+
 def plot():
-    import matplotlib
     plt.figure(figsize=(9, 4.5))
     for key in WINDOWS:
         curves = []
         for seed in SEEDS:
-            f = RESULTS / f"rolling__{key}__s{seed}.json"
+            f = _result_file(key, seed)
             if f.exists():
                 ps = json.load(open(f))["per_step_f1"]
                 curves.append([np.nan if ps[str(t)] is None else ps[str(t)] for t in STEPS])
@@ -60,7 +69,7 @@ def plot():
     plt.title(f"Rolling retraining (XGBoost local93, label delay {DELAY})")
     plt.legend()
     plt.grid(alpha=0.3)
-    out = RESULTS.parent / "figures" / "rolling_retraining.png"
+    out = RESULTS.parent / "figures" / f"rolling_retraining_d{DELAY}.png"
     out.parent.mkdir(exist_ok=True)
     plt.tight_layout()
     plt.savefig(out, dpi=150)
@@ -81,7 +90,7 @@ def main():
             set_seed(seed)
             probs, per_step = run(data, key, width, seed)
             result = {
-                "name": name, "group": f"rolling__{key}", "model": "xgboost_rolling",
+                "name": name, "group": f"rolling_d{DELAY}__{key}", "model": "xgboost_rolling",
                 "features": "local93", "seed": seed, "delay": DELAY,
                 "test_at_0.5": {k: round(v, 4) for k, v in evaluate_binary(y[te], probs[te], 0.5).items()},
                 "regimes": _regimes(y, probs, te, ts, 0.5),

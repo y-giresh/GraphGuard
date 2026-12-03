@@ -1,6 +1,6 @@
 {
   "name": "rolling_d3__static__s1",
-  "group": "rolling__static",
+  "group": "rolling_d3__static",
   "model": "xgboost_rolling",
   "features": "local93",
   "seed": 1,

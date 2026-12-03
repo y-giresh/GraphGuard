@@ -1,6 +1,6 @@
 {
   "name": "rolling__w20__s42",
-  "group": "rolling__w20",
+  "group": "rolling_d1__w20",
   "model": "xgboost_rolling",
   "features": "local93",
   "seed": 42,

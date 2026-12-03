@@ -1,6 +1,6 @@
 {
   "name": "rolling__expanding__s1",
-  "group": "rolling__expanding",
+  "group": "rolling_d1__expanding",
   "model": "xgboost_rolling",
   "features": "local93",
   "seed": 1,
