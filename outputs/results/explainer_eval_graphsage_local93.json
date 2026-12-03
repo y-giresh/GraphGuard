@@ -1,0 +1,54 @@
+{
+  "model": "graphsage_local93",
+  "n_nodes": 40,
+  "fidelity": {
+    "0.1": {
+      "exp_plus": 0.0114,
+      "ctr_plus": 0.0193,
+      "rnd_plus": 0.0207,
+      "exp_minus": 0.0192,
+      "ctr_minus": 0.0645,
+      "rnd_minus": 0.0116,
+      "win_plus": 0.35,
+      "win_minus": 0.525
+    },
+    "0.2": {
+      "exp_plus": 0.0167,
+      "ctr_plus": 0.0179,
+      "rnd_plus": 0.0252,
+      "exp_minus": 0.0156,
+      "ctr_minus": 0.0649,
+      "rnd_minus": 0.0219,
+      "win_plus": 0.35,
+      "win_minus": 0.65
+    },
+    "0.3": {
+      "exp_plus": 0.035,
+      "ctr_plus": -0.0299,
+      "rnd_plus": 0.0323,
+      "exp_minus": 0.0273,
+      "ctr_minus": 0.0861,
+      "rnd_minus": 0.0412,
+      "win_plus": 0.375,
+      "win_minus": 0.6
+    },
+    "0.5": {
+      "exp_plus": 0.0877,
+      "ctr_plus": -0.0124,
+      "rnd_plus": 0.056,
+      "exp_minus": 0.0055,
+      "ctr_minus": 0.0689,
+      "rnd_minus": 0.051,
+      "win_plus": 0.475,
+      "win_minus": 0.6
+    }
+  },
+  "stability": {
+    "spearman": -0.047,
+    "top20_jaccard": 0.092
+  },
+  "randomized_model": {
+    "spearman": 0.918,
+    "top20_jaccard": 0.817
+  }
+}
