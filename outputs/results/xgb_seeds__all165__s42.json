@@ -1,0 +1,30 @@
+{
+  "name": "xgb_seeds__all165__s42",
+  "group": "xgb_seeds__all165",
+  "model": "xgboost",
+  "features": "all165",
+  "seed": 42,
+  "test_at_0.5": {
+    "precision": 0.8547,
+    "recall": 0.7331,
+    "f1": 0.7893,
+    "pr_auc": 0.7973,
+    "roc_auc": 0.9232
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.9262,
+      "recall": 0.8654,
+      "f1": 0.8948,
+      "pr_auc": 0.9196,
+      "roc_auc": 0.9696
+    },
+    "post43": {
+      "precision": 0.04,
+      "recall": 0.0178,
+      "f1": 0.0246,
+      "pr_auc": 0.0413,
+      "roc_auc": 0.6605
+    }
+  }
+}

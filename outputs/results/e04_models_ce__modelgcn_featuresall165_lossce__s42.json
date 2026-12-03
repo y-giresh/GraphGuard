@@ -1,0 +1,73 @@
+{
+  "name": "e04_models_ce__modelgcn_featuresall165_lossce__s42",
+  "group": "e04_models_ce__modelgcn_featuresall165_lossce",
+  "model": "gcn",
+  "features": "all165",
+  "seed": 42,
+  "epochs_run": 55,
+  "val_pr_auc": 0.7383,
+  "threshold": 0.39999999999999997,
+  "test_at_0.5": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 0.4237,
+    "roc_auc": 0.8255
+  },
+  "test_at_val_thr": {
+    "precision": 0.5927,
+    "recall": 0.3158,
+    "f1": 0.412,
+    "pr_auc": 0.4237,
+    "roc_auc": 0.8255
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.5077,
+      "roc_auc": 0.8407
+    },
+    "post43": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.0417,
+      "roc_auc": 0.7121
+    }
+  },
+  "regimes_val_thr": {
+    "pre43": {
+      "precision": 0.6218,
+      "recall": 0.3742,
+      "f1": 0.4672,
+      "pr_auc": 0.5077,
+      "roc_auc": 0.8407
+    },
+    "post43": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.0417,
+      "roc_auc": 0.7121
+    }
+  },
+  "config": {
+    "model": "gcn",
+    "features": "all165",
+    "hidden": 128,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 200,
+    "patience": 30,
+    "class_weight": "balanced",
+    "undirected": true,
+    "seed": 42,
+    "loss": "ce",
+    "name": "e04_models_ce__modelgcn_featuresall165_lossce__s42",
+    "group": "e04_models_ce__modelgcn_featuresall165_lossce"
+  }
+}
