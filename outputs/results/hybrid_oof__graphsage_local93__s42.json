@@ -1,0 +1,30 @@
+{
+  "name": "hybrid_oof__graphsage_local93__s42",
+  "group": "hybrid_oof__graphsage_local93",
+  "model": "hybrid_oof",
+  "features": "local93+oof_prob",
+  "seed": 42,
+  "test_at_0.5": {
+    "precision": 0.7476,
+    "recall": 0.7193,
+    "f1": 0.7332,
+    "pr_auc": 0.7853,
+    "roc_auc": 0.9217
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.8498,
+      "recall": 0.8479,
+      "f1": 0.8488,
+      "pr_auc": 0.9159,
+      "roc_auc": 0.9765
+    },
+    "post43": {
+      "precision": 0.0308,
+      "recall": 0.0237,
+      "f1": 0.0268,
+      "pr_auc": 0.0436,
+      "roc_auc": 0.611
+    }
+  }
+}
