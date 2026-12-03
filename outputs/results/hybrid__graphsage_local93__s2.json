@@ -1,0 +1,30 @@
+{
+  "name": "hybrid__graphsage_local93__s2",
+  "group": "hybrid__graphsage_local93",
+  "model": "hybrid",
+  "features": "local93+emb",
+  "seed": 2,
+  "test_at_0.5": {
+    "precision": 0.6794,
+    "recall": 0.7045,
+    "f1": 0.6917,
+    "pr_auc": 0.763,
+    "roc_auc": 0.9118
+  },
+  "regimes": {
+    "pre43": {
+      "precision": 0.8017,
+      "recall": 0.8315,
+      "f1": 0.8163,
+      "pr_auc": 0.8977,
+      "roc_auc": 0.9729
+    },
+    "post43": {
+      "precision": 0.0171,
+      "recall": 0.0178,
+      "f1": 0.0174,
+      "pr_auc": 0.0369,
+      "roc_auc": 0.5756
+    }
+  }
+}

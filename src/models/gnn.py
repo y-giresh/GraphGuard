@@ -25,11 +25,13 @@ class GNN(nn.Module):
             dim = hidden
         self.head = nn.Linear(hidden, num_classes)
 
-    def forward(self, x, edge_index):
+    def forward(self, x, edge_index, return_embedding=False):
         for conv in self.convs:
             x = conv(x, edge_index)
             x = F.relu(x)
             x = F.dropout(x, p=self.dropout, training=self.training)
+        if return_embedding:
+            return x
         return self.head(x)
 
 
