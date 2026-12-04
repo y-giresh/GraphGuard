@@ -1,0 +1,71 @@
+{
+  "model": "graphsage_ce_local93",
+  "n_nodes": 40,
+  "fidelity": {
+    "0.1": {
+      "plus": {
+        "occ": 0.1502,
+        "gexp": 0.0205,
+        "ctr": 0.1011,
+        "rnd": 0.0065
+      },
+      "minus": {
+        "occ": -0.0562,
+        "gexp": 0.076,
+        "ctr": -0.0358,
+        "rnd": 0.0907
+      }
+    },
+    "0.2": {
+      "plus": {
+        "occ": 0.1591,
+        "gexp": 0.0427,
+        "ctr": 0.089,
+        "rnd": 0.016
+      },
+      "minus": {
+        "occ": -0.0625,
+        "gexp": 0.0508,
+        "ctr": 0.0064,
+        "rnd": 0.0796
+      }
+    },
+    "0.3": {
+      "plus": {
+        "occ": 0.1727,
+        "gexp": 0.0646,
+        "ctr": 0.1048,
+        "rnd": 0.0245
+      },
+      "minus": {
+        "occ": -0.0628,
+        "gexp": 0.0238,
+        "ctr": -0.0023,
+        "rnd": 0.0693
+      }
+    },
+    "0.5": {
+      "plus": {
+        "occ": 0.2015,
+        "gexp": 0.1246,
+        "ctr": 0.115,
+        "rnd": 0.0454
+      },
+      "minus": {
+        "occ": -0.0605,
+        "gexp": -0.021,
+        "ctr": -0.0027,
+        "rnd": 0.0456
+      }
+    }
+  },
+  "checks": {
+    "agree_expl_occ": 0.059,
+    "rand_gnnexpl": 0.043,
+    "rand_gnnexpl_jac": 0.114,
+    "rand_occ": 0.09,
+    "rand_occ_jac": 0.168,
+    "touch_vs_gnnexpl": 0.183,
+    "touch_vs_occ": 0.069
+  }
+}

@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import torch
+import numpy as np
 import torch.nn.functional as F
 from torch_geometric.explain import Explainer, GNNExplainer
 from torch_geometric.utils import k_hop_subgraph, to_undirected
@@ -65,7 +66,50 @@ def explain_node(name, node_idx, hops=2, epochs=100, data=None):
         "top_features": [(f"feature_{int(i)}", float(v)) for v, i in zip(top_feat.values, top_feat.indices)],
     }
 
+def occlusion_node(name, node_idx, hops=2, data=None):
+    """Deterministic edge importance: drop in the node's illicit probability when each edge is removed."""
+    model, cfg, mean, std = load_model(name)
+    data = data or load_elliptic()
+    x = (data.x[:, FEATURE_COLS[cfg["features"]]] - mean) / std
+    edge_index = to_undirected(data.edge_index) if cfg.get("undirected", True) else data.edge_index
 
+    subset, sub_ei, mapping, _ = k_hop_subgraph(
+        node_idx, hops, edge_index, relabel_nodes=True, num_nodes=data.num_nodes
+    )
+    sub_x, center = x[subset], int(mapping)
+
+    with torch.no_grad():
+        probs = F.softmax(model(sub_x, sub_ei), dim=1)[:, 1]
+    p_full = float(probs[center])
+
+    e = sub_ei.numpy().astype(np.int64)
+    if e.shape[1] == 0:
+        edge_score = torch.zeros(0)
+    else:
+        m = e.max() + 1
+        key = np.minimum(e[0], e[1]) * m + np.maximum(e[0], e[1])
+        uniq, inv = np.unique(key, return_inverse=True)
+        inv = inv.reshape(-1)
+        scores = np.zeros(len(uniq))
+        for j in range(len(uniq)):
+            keep = torch.from_numpy(inv != j)  # drop both directions of pair j
+            with torch.no_grad():
+                p = float(F.softmax(model(sub_x, sub_ei[:, keep]), dim=1)[center, 1])
+            scores[j] = p_full - p
+        edge_score = torch.tensor(scores[inv], dtype=torch.float)
+
+    return {
+        "method": "occlusion",
+        "node_idx": node_idx,
+        "risk": p_full,
+        "subset": subset,
+        "node_risk": probs.numpy(),
+        "edge_index": sub_ei,
+        "edge_mask": edge_score,   # signed: positive = this edge raises the risk
+        "center": center,
+        "top_features": [],
+    }
+    
 if __name__ == "__main__":
     import sys
     name = sys.argv[1] if len(sys.argv) > 1 else "graphsage_local93"

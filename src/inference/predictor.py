@@ -9,8 +9,7 @@ import torch.nn.functional as F
 from torch_geometric.utils import degree, k_hop_subgraph, to_undirected
 
 from src.data.dataset import load_elliptic
-from src.explainability.explainer import FEATURE_COLS, explain_node, load_model
-
+from src.explainability.explainer import FEATURE_COLS, explain_node, load_model, occlusion_node
 CKPT = Path(__file__).resolve().parents[2] / "outputs" / "checkpoints"
 LABELS = {0: "licit", 1: "illicit"}
 
@@ -85,5 +84,9 @@ def compare_models(node_idx):
     return out
 
 
-def explain(name, node_idx, epochs=100):
-    return explain_node(name, node_idx, hops=2, epochs=epochs, data=get_data())
+def explain(name, node_idx, method="occlusion", epochs=100):
+    if method == "occlusion":
+        return occlusion_node(name, node_idx, hops=2, data=get_data())
+    r = explain_node(name, node_idx, hops=2, epochs=epochs, data=get_data())
+    r["method"] = "gnnexplainer"
+    return r
